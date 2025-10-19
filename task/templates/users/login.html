@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'includes/messages.html' %}
+<div class="page">
+  <div class="container">
+    <br>
+    <dev class="container text-center">
+      <h3><small class="text-muted">Login</small></h3>
+    </dev>
+    <div class="container ">
+      <div class="row row-cols-md-2 row-cols-1">
+        <div class="col-md-6 col-12">
+          <div class="bottom-50 end-50">
+            <form method="post" action="{% url 'login' %}">
+              {% csrf_token %}
+              <div class="container">
+                <div class="mb-3">
+                  <label for="username" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="username" name="username" 
+                  minlength="4" maxlength="30"
+                  required>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label">Senha</label>
+                  <input type="password" class="form-control" id="password" name="password" aria-describedby="passwordHelp"
+                  minlength="6" maxlength="32"
+                  required>
+                </div>
+              </div>
+              <p><span class="text-muted">não tem cadastro? </span><a href="{% url 'signUp' %}">Cadastrar</a></span></p>
+              <button type="submit" class="btn btn-secondary">Confirmar</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-6 col-12">
+            <img src="{% static '/assets/undraw_login_re_4vu2.svg' %}" alt="" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

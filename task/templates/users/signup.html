@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'includes/messages.html' %}
+<div class="page">
+  <div class="container">
+
+    <form method="post" action="{% url 'signUp' %}">
+      {% csrf_token %}
+      <div class="container">
+        <br>
+        <h3>
+          <small class="text-muted">Cadastrar Usuário</small>
+        </h3>
+        <br>
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome de Usuário</label>
+          <input type="text" class="form-control" id="username" name="username" 
+                 placeholder="apenas letras, números e traços em um nome de usuário"
+                 minlength="4" maxlength="30"
+                 oninput="validarNomeUsuario(this)"
+                 required>
+      </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email"
+              placeholder="email@example.com" aria-describedby="emailHelp"
+              minlength="11" maxlength="320"
+              oninput="validateEmail(this)"
+              required>
+        </div>
+    
+        <div class="mb-3">
+          <label for="senha" class="form-label">Senha</label>
+          <input type="password" class="form-control" id="password" name="password"
+                 
+                 minlength="8" required>
+      </div>
+      
+      <div class="mb-3">
+          <label for="confirmarSenha" class="form-label">Confirmar Senha</label>
+          <input type="password" class="form-control" id="confirmarSenha" name="confirmarSenha"
+                 oninput="checkSenha(this)" required>
+      </div>
+      
+      </div>
+      <button type="submit" class="btn btn-primary">Confirmar</button>
+    </form>
+    <script src="{% static 'js/validarFormularioEntrada.js' %}"></script>
+  </div>
+
+</div>
+
+{% endblock %}

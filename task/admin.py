@@ -16,9 +16,16 @@ class TaskAdmin(admin.ModelAdmin):
 
 @admin.register(SubTask)
 class SubTaskAdmin(admin.ModelAdmin):
-    list_display = ('description', 'registrarion_date', 'due_date', 'status', 'group_task')
-    search_fields = ('description',)  
-    list_filter = ('status', 'group_task')  
-    ordering = ('registrarion_date',)  
+    list_display = ('description', 'registrarion_date', 'due_date', 'status', 'task_name')
+    search_fields = ('description',)
+    list_filter = ('status', 'group_task')
+    ordering = ('registrarion_date',)
+
+    def task_name(self, obj):
+        if not obj.group_task:
+            return '-'
+        return obj.group_task.name
+    task_name.admin_order_field = 'group_task__name'
+    task_name.short_description = 'Task'
 
 

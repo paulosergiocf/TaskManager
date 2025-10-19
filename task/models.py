@@ -17,14 +17,15 @@ class SystemUser(AbstractUser):
 class Task(models.Model):
     name = models.CharField(max_length=250)
     description = models.TextField(max_length=1000)
-    start_date = models.DateTimeField()
+    start_date = models.DateField()
+    end_date = models.DateField(null=True, blank=True)
     user = models.ForeignKey(SystemUser, on_delete=models.CASCADE)
     status = models.BooleanField(default=True)
 
 class SubTask(models.Model):
     description = models.CharField(max_length=250)
     registrarion_date = models.DateTimeField()
-    due_date = models.DateTimeField()
+    due_date = models.DateField()
     status = models.BooleanField(default=False)
     group_task = models.ForeignKey(Task, on_delete=models.CASCADE)
     
