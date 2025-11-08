@@ -1,17 +1,27 @@
-<style>
-    .navbar {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        z-index: 10;
-    }
-
-    .page {
-        padding-top: 5rem;
-    }
-</style>
-
 {% load static %}
+
+<style>
+  .bg-dark {
+    background-color:var(--background-color) !important;
+    --bs-card-bg:var(--background-color);
+    color: var(--text-color);
+    border-color: var(--highlight);
+  }
+
+  .progress-bar {
+    background-color: var(--highlight)
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--background-color);
+    border-color: var(--highlight);
+    --bs-btn-hover-bg: none;
+    --bs-btn-hover-border-color: none;
+  }
+
+
+
+</style>
 
 <section class="menu">
 
@@ -37,7 +47,8 @@
                         {% endif %}
                     </ul>
                 </div>
-                
+                <a class="nav-link" href="{% url 'index' %}">Início</a>
+                <a class="nav-link" href="{% url 'subtasks' %}">Task's</a>
                 
                 
             </div>

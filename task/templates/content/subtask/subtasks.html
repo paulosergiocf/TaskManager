@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'includes/messages.html' %}
+
+<style>
+
+  h3, small {
+    color: var(--text-color);
+  }
+  .text-muted {
+    color: var(--text-color) !important;
+  }
+  .text-bg-secondary{
+    background-color: var(--highlight) !important;
+  }
+
+  .card {
+    --bs-card-bg:var(--background-color);
+    color: var(--text-color);
+    border-color: var(--highlight);
+  }
+
+  .form-check-input:checked {
+    background-color: var(--highlight)
+  }
+
+  .progress-bar {
+    background-color: var(--highlight)
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--background-color);
+    --bs-btn-hover-bg: none;
+    --bs-btn-hover-border-color: none;
+  }
+
+  .list-group-item {
+    background-color: transparent;
+    color: var(--text-color);
+    border: #303030 0.1px solid !important;
+
+  }
+
+  .text-decoration-line-through {
+    color: #9b9b9b;
+  }
+
+  @media (max-width: 576px) {
+  .list-group-item {
+    padding: 10px;
+    flex-direction: column; /* Stack elements vertically on small screens */
+    align-items: flex-start; /* Align items to start */
+  }
+
+  .btn-group {
+    width: 100%; /* Make buttons full width */
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .badge {
+    margin-left: auto; /* Push badge to the right */
+  }
+
+  .form-check-input {
+    margin-bottom: 5px; /* Add space below checkbox on small screens */
+  }
+}
+
+
+</style>
+
+<div class="page">
+  <div class="container index">
+    <div class="container text-center">
+      <br>
+      <div class="container text-center">
+        <h3>Task's
+          <small class="text-muted"><span class="badge text-bg-secondary">{{version}}</span></small>
+        </h3>
+        <h3><small class="text-muted">Dia: {{today}}</small></h3>
+      </div>
+      <div>
+        <div class="progress" role="progressbar" aria-label="Example 20px high" aria-valuenow="25" aria-valuemin="0"
+          aria-valuemax="100" style="height: 20px">
+          <div class="progress-bar" style="width: {{ complete}}%">{{ complete }}%</div>
+        </div>
+        <br>
+      </div>
+      
+      {% for day,subtasks in list_group_by_date.items %}
+      <div>
+      <div class="card-header">
+        <h5><small class="text-muted text-left">{{day}}</small></h5>
+      </div>
+
+      <div class="card">
+        <ul class="list-group list-group-flush">
+          {% for subtask in subtasks %}
+          <li class="list-group-item d-flex align-items-center">
+            <input class="form-check-input me-2" type="checkbox" id="subtask-{{ subtask.id }}" {% if subtask.status %}checked{% endif %} onclick="toggleSubtask({{ subtask.id }}, this.checked)">
+            <span {% if subtask.status %} class="text-decoration-line-through " {% endif %}>
+              {{ subtask.description }}&nbsp&nbsp</span>
+              <span class="badge text-bg-secondary">{{subtask.group_task.name}}</span>
+              {% if not subtask.status %}
+              &nbsp&nbsp&nbsp&nbsp <a href="{% url 'updateSubtask' subtask.id %}" class="btn btn-primary">Editar</a>
+              &nbsp&nbsp&nbsp&nbsp <a href="{% url 'deleteSubtask' subtask.id %}" class="btn btn-primary">Excluir</a>
+              {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <br>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+</div>
+
+<script>
+  function toggleSubtask(subtaskId, isChecked) {
+    fetch(`/subtask/${subtaskId}/toggle/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': '{{ csrf_token }}'
+      },
+      body: JSON.stringify({ status: isChecked })
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log('Success:', data);
+        // You can toggle the disable state here based on server response
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
+  }
+
+  
+</script>
+
+{% endblock %}

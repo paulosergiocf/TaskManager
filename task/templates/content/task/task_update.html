@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'includes/messages.html' %}
+
+
+<style>
+
+  h3, small {
+    color: var(--text-color);
+  }
+  .text-muted {
+    color: var(--text-color) !important;
+  }
+  .text-bg-secondary{
+    background-color: var(--highlight) !important;
+  }
+
+  .card {
+    --bs-card-bg:var(--background-color);
+    color: var(--text-color);
+    border-color: var(--highlight);
+  }
+
+  .form-check-input:checked {
+    border-color: var(--highlight);
+    background-color: var(--highlight)
+  }
+
+  .progress-bar {
+    background-color: var(--highlight)
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--background-color);
+    border-color: var(--highlight);
+    --bs-btn-hover-bg: none;
+    --bs-btn-hover-border-color: none;
+  }
+
+  .list-group-item {
+    background-color: transparent;
+    color: var(--text-color);
+    border: var(--highlight) 0.5px solid;
+  }
+
+  .text-decoration-line-through {
+    color: #9b9b9b;
+  }
+
+  .input-group-text {
+    background-color: transparent;
+    color: var(--text-color);
+    border: none;
+  }
+
+</style>
+
+<div class="page">
+  <div class="card">
+    <div class="card-header">
+      <h3>Editar Task</h3>
+      
+    </div>
+    <div class="card-body">
+      <form method="post" action="{% url 'updateTask' task.id %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <input type="text" hidden class="form-control" id="createTaskType" name="typeButton"
+            value="createTaskType">
+        </div>
+        <div class="mb-3">
+          <label for="description_label" class="form-label">Nome</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="Nome da task" value="{{task.name}}" required>
+        </div>
+        <div class="mb-3">
+          <label for="description_label" class="form-label">Descrição</label>
+          <input type="text" class="form-control" id="description" name="description" placeholder="Descrição" value="{{task.description}}" required>
+        </div>
+        
+        <div class="container" style="margin-top: 3px;">
+          <button type="submit" class="btn btn-primary" style="margin-top: 3px;">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

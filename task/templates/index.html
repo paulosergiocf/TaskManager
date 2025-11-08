@@ -3,55 +3,71 @@
 {% block content %}
 {% include 'includes/messages.html' %}
 
+<style>
+   h3, small {
+    color: var(--text-color);
+  }
+  .text-muted {
+    color: var(--text-color) !important;
+  }
+  .text-bg-secondary{
+    background-color: var(--highlight) !important;
+  }
+
+  .card {
+    --bs-card-bg: var(--background-color);
+    color: var(--text-color);
+    border-color: var(--highlight);
+  }
+
+  .progress-bar {
+    background-color: var(--highlight)
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--background-color);
+    border-color: var(--highlight);
+    --bs-btn-hover-bg: none;
+    --bs-btn-hover-border-color: none;
+
+  }
+</style>
+
 <div class="page">
-  <div class="container index">
-    <div class="container text-center">
-      <br>
-      <div class="container text-center">
-        <h3>Task's
-          <small class="text-muted"><span class="badge text-bg-secondary">{{version}}</span></small>
-        </h3>
-        {% if not user.is_authenticated %}
-            <h3><small class="text-muted">Olá, feliz por estar aqui.</small></h3>
-        {% endif %}
+  <br>
+  <div class="container text-center">
+    <h3>Task's
+      <small class="text-muted"><span class="badge text-bg-secondary">{{version}}</span></small>
+    </h3>
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        Task's
       </div>
-
-      <div>
-        {% if user.is_authenticated %}
-          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            {% for task in tasks %}
-              <div class="col">
-                <div class="card h-100 shadow-sm">
-                  <div class="card-body d-flex justify-content-between align-items-start">
-                    <div class="container">
-                      <h5 class="card-title mb-1">{{ task.name }}</h5>
-                      {% if task.description %}
-                        <p class="card-text text-muted small mb-0">{{ task.description }}</p>
-                      {% endif %}
-                    </div>
-                    
-                  </div>
-                  <div class="container">
-                      <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" 
-                      data-bs-target="#collapse-task-{{ task.id }}" aria-expanded="false" aria-controls="collapse-task-{{ task.id }}">
-                        Acessar
-                      </button>
-                    </div>
-
-                </div>
-              </div>
-            {% endfor %}
-          </div>
-        {% endif %}
+      <div class="container" style="margin-top: 5px;">
+        <a href="{% url 'createTask'  %}" class="btn btn-primary" style="margin-top: 3px;">Add Task</a>
       </div>
+      {% for task in tasks %}
+      <div class="card-body">
+        <h5 class="card-title">{{ task.name }}</h5>
+        <p class="card-text">{{ task.description }}</p>
 
-      <!-- <div class="row justify-content-center">
-        <div class="col">
-          <img class="img-fluid" src={% static '/assets/undraw_savings_re_eq4w.svg' %} alt="Imagem de abertura">
+        <div class="progress" role="progressbar" aria-label="Example 20px high" aria-valuenow="25" aria-valuemin="0"
+          aria-valuemax="100" style="height: 20px">
+          <div class="progress-bar" style="width: {{ task.completed_subtasks_percentage }}%">
+            {{task.completed_subtasks_percentage }}%</div>
         </div>
-      </div> -->
+        <div class="container" style="margin-top: 5px;">
+          <a href="{% url 'task' task.id %}" class="btn btn-primary" style="margin-top: 3px;">Acompanhar</a>
+        </div>
+      </div>
+      <hr>
+      {% endfor %}
     </div>
   </div>
 </div>
-{% endblock %}
 
+
+
+{% endblock %}

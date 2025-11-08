@@ -2,6 +2,35 @@
 {% load static %}
 {% block content %}
 {% include 'includes/messages.html' %}
+
+
+<style>
+
+  h3, small, label {
+    color: var(--text-color);
+  }
+  .text-muted {
+    color: var(--text-color) !important;
+  }
+  .text-bg-secondary{
+    background-color: var(--highlight) !important;
+  }
+
+  .form-check-input:checked {
+    border-color: var(--highlight);
+    background-color: var(--highlight)
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--background-color);
+    border-color: var(--highlight);
+    --bs-btn-hover-bg: none;
+    --bs-btn-hover-border-color: none;
+  }
+
+</style>
+
+
 <div class="page">
   <div class="container">
 

@@ -17,9 +17,8 @@ def Profile(request):
 
     params = {
         'version': settings.VERSION,
-
     }
-    return render(request, 'users/user.html', params)
+    return render(request, 'content/users/user.html', params)
 
 
 @csrf_protect
@@ -43,7 +42,7 @@ def signUp(request):
                 messages.warning(request, erro)
     else:
         form = SystemUserForm()
-    return render(request, 'users/signup.html', params)
+    return render(request, 'content/users/signup.html', params)
 
 
 @csrf_protect
@@ -66,7 +65,7 @@ def makeLogin(request):
         except Exception as erro:
             messages.error(request, str(erro))
 
-    return render(request, 'users/login.html', params)
+    return render(request, 'content/users/login.html', params)
 
 
 def makeLogout(request):
