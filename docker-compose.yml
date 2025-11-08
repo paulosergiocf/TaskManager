@@ -1,0 +1,50 @@
+version: '3.8'
+
+networks:
+  tasks-network:
+    driver: bridge
+
+services:
+  db:
+    image: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${PGUSER}
+      POSTGRES_PASSWORD: ${PGPASSWORD}
+      POSTGRES_DB: ${PGDATABASE}
+    ports:
+      - "5432:5432"
+    networks:
+      - tasks-network
+
+  web:
+    build:
+      context: .
+      args:
+        DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE}
+        DEBUG: ${DEBUG}
+        SECRET_KEY: ${SECRET_KEY}
+    command: sh -c "python manage.py runserver 0.0.0.0:${APPPORT}"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    ports:
+      - "${APPPORT}:${APPPORT}"
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE}
+      DEBUG: ${DEBUG}
+      SECRET_KEY: ${SECRET_KEY}
+      PGUSER: ${PGUSER}
+      PGPASSWORD: ${PGPASSWORD}
+      PGDATABASE: ${PGDATABASE}
+    networks:
+      - tasks-network
+
+volumes:
+  postgres_data:

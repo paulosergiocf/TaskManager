@@ -1,0 +1,28 @@
+# Ignorar arquivos ocultos (exceto .env)
+.*
+.env
+.venv/
+.vscode/
+__pycache__/
+.pytest_cache/
+build/
+release/
+massa_teste.py
+
+# Ignorar arquivos de controle de versão
+.git
+.gitignore
+
+# Ignorar arquivos temporários ou desnecessários
+*.log
+*.tmp
+*.swp
+*.bak
+*.DS_Store
+
+
+# Ignorar arquivos de configurações locais
+.env.local
+.env.development
+.env.test
+.env.production

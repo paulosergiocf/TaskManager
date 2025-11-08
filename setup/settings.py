@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 import os
 load_dotenv()
 
-VERSION = "v0.02"
+VERSION = "v0.03"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,7 +29,7 @@ SECRET_KEY = str(os.environ['SECRET_KEY'])
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(os.environ['DEBUG'])
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = list(os.environ['ALLOWED_HOSTS'])
 
 
 # Application definition
@@ -94,6 +94,7 @@ DATABASES = {
         'PASSWORD': os.environ["PGPASSWORD"],
         'HOST': os.environ["PGHOST"],
         'PORT': os.environ["PGPORT"],
+        'OPTIONS': {}
     }
 }
 
